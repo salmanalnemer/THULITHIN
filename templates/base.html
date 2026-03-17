@@ -1,0 +1,563 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ثُلثين{% endblock %}</title>
+
+    <link rel="icon" type="image/png" href="{% static 'images/icon.png' %}">
+    <link rel="shortcut icon" href="{% static 'images/icon.png' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg: #1e1e1e;
+            --primary: #aed271;
+            --white: #ffffff;
+            --text: #ffffff;
+            --muted: rgba(255,255,255,.72);
+            --line: rgba(255,255,255,.10);
+            --card: rgba(255,255,255,.04);
+            --card-2: rgba(255,255,255,.06);
+            --hover-dark: #191919;
+            --shadow: 0 12px 40px rgba(0,0,0,.24);
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --container: 1240px;
+            --header-h: 84px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Tajawal", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(100% - 32px, var(--container));
+            margin-inline: auto;
+        }
+
+        .site-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .site-shell::before,
+        .site-shell::after {
+            content: "";
+            position: fixed;
+            inset: auto;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(90px);
+            opacity: .08;
+            background: var(--primary);
+        }
+
+        .site-shell::before {
+            top: -110px;
+            right: -110px;
+        }
+
+        .site-shell::after {
+            bottom: -140px;
+            left: -100px;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+            background: rgba(30, 30, 30, .82);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-wrap {
+            min-height: var(--header-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(174,210,113,.20), rgba(174,210,113,.08));
+            border: 1px solid rgba(174,210,113,.30);
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .brand-logo img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: .2px;
+        }
+
+        .brand-subtitle {
+            margin: 4px 0 0;
+            font-size: .9rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            color: var(--white);
+            padding: 12px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .96rem;
+            transition: .22s ease;
+            border: 1px solid transparent;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus-visible {
+            background: rgba(174,210,113,.14);
+            border-color: rgba(174,210,113,.30);
+            color: var(--primary);
+            outline: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .user-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--white);
+            max-width: 240px;
+        }
+
+        .user-chip-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(174,210,113,.18);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .user-chip-text {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .user-chip-label {
+            font-size: .74rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .user-chip-name {
+            font-size: .95rem;
+            color: var(--white);
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .22s ease;
+            font-size: .95rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg);
+            box-shadow: 0 10px 24px rgba(174,210,113,.20);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            background: #c0e281;
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--line);
+        }
+
+        .btn-outline:hover,
+        .btn-outline:focus-visible {
+            border-color: rgba(174,210,113,.35);
+            color: var(--primary);
+            background: rgba(174,210,113,.10);
+            outline: none;
+        }
+
+        .icon-btn {
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--line);
+        }
+
+        .icon-btn:hover,
+        .icon-btn:focus-visible {
+            color: var(--primary);
+            border-color: rgba(174,210,113,.35);
+            background: rgba(174,210,113,.10);
+            outline: none;
+        }
+
+        .icon-form {
+            margin: 0;
+            display: inline-flex;
+        }
+
+        .icon-form button {
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .page-main {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            padding-top: 22px;
+            padding-bottom: 36px;
+        }
+
+        .page-card {
+            background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+        }
+
+        .site-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--line);
+            background: rgba(255,255,255,.02);
+        }
+
+        .footer-wrap {
+            padding: 22px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .footer-wrap p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .95rem;
+            font-weight: 500;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            opacity: .88;
+            transition: .2s ease;
+            font-weight: 700;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 1080px) {
+            .header-wrap {
+                flex-wrap: wrap;
+                padding: 14px 0;
+            }
+
+            .main-nav {
+                order: 3;
+                width: 100%;
+                display: none;
+                padding-top: 8px;
+            }
+
+            .main-nav.is-open {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .main-nav a,
+            .main-nav .btn {
+                width: 100%;
+                justify-content: center;
+                border-radius: 14px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .header-actions {
+                margin-inline-start: auto;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: min(100% - 20px, var(--container));
+            }
+
+            .brand-subtitle {
+                display: none;
+            }
+
+            .user-chip {
+                max-width: 170px;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 11px 14px;
+            }
+
+            .footer-wrap {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .user-chip {
+                display: none;
+            }
+
+            .brand-title {
+                font-size: 1rem;
+            }
+
+            .brand-logo {
+                width: 42px;
+                height: 42px;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <div class="container header-wrap">
+                <a href="{% url 'home' %}" class="brand" aria-label="الانتقال إلى الصفحة الرئيسية">
+                    <div class="brand-logo">
+                        <img src="{% static 'images/icon.png' %}" alt="شعار ثلثين">
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">ثُلثين</h1>
+                        <p class="brand-subtitle">حلول رقمية بتجربة عربية احترافية</p>
+                    </div>
+                </a>
+
+                <button class="btn icon-btn menu-toggle" type="button" id="menuToggle" aria-label="فتح القائمة">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+                    <a href="{% url 'home' %}#about">عن ثُلثين</a>
+                    <a href="{% url 'home' %}#portfolio">معرض الأعمال</a>
+                    <a href="{% url 'home' %}#pricing">الأسعار</a>
+                    <a href="{% url 'home' %}#contracts">العقود الإلكترونية</a>
+                    <a href="{% url 'home' %}#contact">تواصل معنا</a>
+                    <a href="/admin/" class="btn btn-outline">واجهة الإدارة</a>
+                </nav>
+
+                <div class="header-actions">
+                    {% if request.user.is_authenticated %}
+                        <div class="user-chip" title="{{ request.user.get_full_name|default:request.user.username }}">
+                            <div class="user-chip-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M4 21C4.86067 17.5556 7.88889 15 12 15C16.1111 15 19.1393 17.5556 20 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="user-chip-text">
+                                <span class="user-chip-label">مرحبًا بك</span>
+                                <span class="user-chip-name">
+                                    {{ request.user.get_full_name|default:request.user.username }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <form method="post" action="{% url 'logout' %}" class="icon-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn icon-btn" aria-label="تسجيل الخروج" title="تسجيل الخروج">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M15 3H9C6.79086 3 5 4.79086 5 7V17C5 19.2091 6.79086 21 9 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M19 12H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M16 9L19 12L16 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="sr-only">تسجيل الخروج</span>
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="/admin/" class="btn btn-primary">تسجيل الدخول</a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <main class="page-main">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-wrap">
+                <p>© {% now "Y" %} ثُلثين — جميع الحقوق محفوظة.</p>
+                <div class="footer-links">
+                    <a href="{% url 'home' %}#about">عن ثُلثين</a>
+                    <a href="{% url 'home' %}#portfolio">الأعمال</a>
+                    <a href="{% url 'home' %}#pricing">الأسعار</a>
+                    <a href="{% url 'home' %}#contact">التواصل</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            const toggle = document.getElementById('menuToggle');
+            const nav = document.getElementById('mainNav');
+
+            if (toggle && nav) {
+                toggle.addEventListener('click', function () {
+                    nav.classList.toggle('is-open');
+                });
+            }
+        })();
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
